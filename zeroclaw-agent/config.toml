@@ -1,0 +1,95 @@
+# ZeroClaw Agent Configuration
+# 每个数字员工的配置文件模板
+
+# LLM 提供商配置
+[providers.models.openai]
+provider = "openai"
+model = "gpt-4"
+api_key = "${LLM_API_KEY}"
+base_url = "https://api.openai.com/v1"
+
+[providers.models.claude]
+provider = "anthropic"
+model = "claude-3-opus"
+api_key = "${ANTHROPIC_API_KEY}"
+
+[providers.models.ollama]
+provider = "ollama"
+model = "llama3"
+base_url = "http://localhost:11434"
+
+# 默认提供商
+default_provider = "openai"
+default_model = "gpt-4"
+
+# Agent 配置
+[agent]
+name = "${AGENT_NAME}"
+description = "${AGENT_DESCRIPTION}"
+autonomy = "supervised"  # supervised | yolo | locked
+
+# 工具配置
+[tools]
+enabled = [
+    "shell",
+    "browser",
+    "http",
+    "filesystem",
+]
+
+# Shell 工具
+[tools.shell]
+timeout = 300
+allowed_commands = ["*"]
+denied_commands = ["rm -rf /", "dd if="]
+
+# Browser 工具
+[tools.browser]
+headless = true
+browser_type = "chromium"
+
+# HTTP 工具
+[tools.http]
+timeout = 30
+follow_redirects = true
+
+# 文件系统
+[tools.filesystem]
+root = "/workspace"
+allowed_paths = ["/workspace", "/tmp"]
+denied_paths = ["/etc", "/root", "/var/secrets"]
+
+# 记忆配置
+[memory]
+type = "sqlite"
+path = "/data/memory/conversations.db"
+embedding_model = "text-embedding-3-small"
+max_memory_items = 10000
+
+# 技能配置
+[skills]
+directory = "/data/skills"
+auto_install = true
+
+# 安全配置
+[security]
+approval_required_for = [
+    "shell::sudo",
+    "shell::rm -rf",
+    "network::curl -X POST",
+]
+blocked_commands = [
+    "rm -rf /",
+    "dd if=",
+]
+
+# 日志配置
+[logging]
+level = "info"
+path = "/data/logs/agent.log"
+
+# 网关配置
+[gateway]
+enabled = true
+port = 8080
+ws_port = 9090

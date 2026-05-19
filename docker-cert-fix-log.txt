@@ -1,0 +1,43 @@
+﻿=== Docker Certificate Fix Script ===
+Started at: 05/15/2026 12:47:37
+Working Directory: E:\code\aeternova
+
+=== Step 1: Create Docker certs.d directories ===
+Exists: C:\Users\Lenovo\.docker\certs.d\registry-1.docker.io
+Exists: C:\Users\Lenovo\.docker\certs.d\docker.m.daocloud.io
+Exists: C:\Users\Lenovo\.docker\certs.d\hub-mirror.c.163.com
+Exists: C:\Users\Lenovo\.docker\certs.d\mirror.baidubce.com
+
+=== Step 2: Check tools ===
+OpenSSL not found
+
+=== Step 3: Use .NET to extract and export certificates ===
+
+=== Processing: registry-1.docker.io ===
+
+=== Processing: docker.m.daocloud.io ===
+File size: 2002 bytes
+
+=== Processing: hub-mirror.c.163.com ===
+
+=== Processing: mirror.baidubce.com ===
+
+=== Step 4: Verify generated certificates ===
+File: C:\Users\Lenovo\.docker\certs.d\docker.m.daocloud.io\ca.crt
+Size: 2002 bytes
+
+
+=== Step 5: Summary ===
+Certificates created at: C:\Users\Lenovo\.docker\certs.d
+Next steps:
+1. Restart Docker Desktop (right-click tray icon -> Restart)
+2. Run: docker pull hello-world
+3. If still failing, manually export CA from Chrome browser:
+   - Visit https://registry-1.docker.io/v2/
+   - Lock icon -> Certificate -> Certification Path
+   - Select top-most (root) certificate
+   - View Certificate -> Details -> Copy to File
+   - Choose Base-64 encoded X.509 (.CER)
+   - Save as: C:\Users\Lenovo\.docker\certs.d\registry-1.docker.io\ca.crt
+
+Completed at: 05/15/2026 12:48:03

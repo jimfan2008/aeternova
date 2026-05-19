@@ -1,0 +1,41 @@
+{
+  "name": "aeternova-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.ts --fix",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3",
+    "dayjs": "^1.11",
+    "echarts": "^5.5",
+    "element-plus": "^2.7",
+    "highlight.js": "^11",
+    "i18next": "^23",
+    "markdown-it": "^14",
+    "pinia": "^2.1",
+    "vue": "^3.4",
+    "vue-echarts": "^7",
+    "vue-i18n": "^9",
+    "vue-router": "^4.3",
+    "websocket-as-promised": "^2"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14",
+    "@typescript-eslint/eslint-plugin": "^7",
+    "@typescript-eslint/parser": "^7",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "eslint": "^8",
+    "eslint-plugin-vue": "^9",
+    "typescript": "^5.9.3",
+    "unplugin-auto-import": "^0.17",
+    "unplugin-vue-components": "^0.26",
+    "vite": "^5.2.14",
+    "vue-tsc": "^2.2.12"
+  }
+}

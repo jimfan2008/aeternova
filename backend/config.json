@@ -1,0 +1,137 @@
+{
+  "system_name": "Aeternova",
+  "version": "1.0.0",
+  "environment": "production",
+  "deployment_mode": "single",
+  "database": {
+    "postgresql": {
+      "host": "localhost",
+      "port": 5432,
+      "user": "aeternova",
+      "password": "aeternova_password",
+      "database": "aeternova_db",
+      "pool_size": 20,
+      "max_overflow": 40
+    },
+    "mongodb": {
+      "uri": "mongodb://localhost:27017",
+      "database": "aeternova_mongo"
+    },
+    "redis": {
+      "host": "localhost",
+      "port": 6379,
+      "db": 0,
+      "password": null,
+      "ssl": false
+    }
+  },
+  "knowledge_base": {
+    "milvus": {
+      "host": "localhost",
+      "port": 19530,
+      "database": "default"
+    },
+    "neo4j": {
+      "uri": "bolt://localhost:7687",
+      "user": "neo4j",
+      "password": "neo4j_password",
+      "database": "neo4j"
+    }
+  },
+  "ai_model": {
+    "primary": {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "api_key": "${OPENAI_API_KEY}",
+      "temperature": 0.7,
+      "max_tokens": 2000
+    },
+    "backup": {
+      "provider": "anthropic",
+      "model": "claude-3.5-sonnet",
+      "api_key": "${ANTHROPIC_API_KEY}",
+      "temperature": 0.7,
+      "max_tokens": 2000
+    },
+    "embedding": {
+      "provider": "openai",
+      "model": "text-embedding-3-large",
+      "api_key": "${OPENAI_API_KEY}",
+      "dimension": 768
+    }
+  },
+  "storage": {
+    "minio": {
+      "endpoint": "localhost:9000",
+      "access_key": "minioadmin",
+      "secret_key": "minioadmin",
+      "bucket": "aeternova-files",
+      "secure": false
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "json",
+    "output": "/var/log/aeternova",
+    "elasticsearch": {
+      "host": "localhost",
+      "port": 9200,
+      "index_prefix": "aeternova-logs"
+    }
+  },
+  "monitoring": {
+    "prometheus": {
+      "enabled": true,
+      "port": 9090,
+      "scrape_interval": 15
+    },
+    "jaeger": {
+      "enabled": true,
+      "host": "localhost",
+      "port": 6831,
+      "sampler": {
+        "type": "probabilistic",
+        "param": 0.1
+      }
+    }
+  },
+  "security": {
+    "jwt": {
+      "secret_key": "${JWT_SECRET_KEY}",
+      "algorithm": "HS256",
+      "expiration_hours": 24
+    },
+    "https": {
+      "enabled": true,
+      "cert_path": "/etc/ssl/certs/aeternova.crt",
+      "key_path": "/etc/ssl/private/aeternova.key"
+    }
+  },
+  "agent": {
+    "progenitor": {
+      "enabled": true,
+      "startup_timeout": 3600,
+      "heartbeat_interval": 60
+    },
+    "system_ops": {
+      "enabled": true,
+      "heartbeat_interval": 300
+    }
+  },
+  "knowledge_sync": {
+    "external_collection": {
+      "enabled": true,
+      "interval_hours": 1,
+      "channels": [
+        "github",
+        "arXiv",
+        "industry_reports"
+      ]
+    },
+    "predictive_collection": {
+      "enabled": true,
+      "interval_days": 7,
+      "lookhead_days": 30
+    }
+  }
+}
